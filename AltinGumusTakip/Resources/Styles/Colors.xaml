@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Açık tema -->
+    <Color x:Key="ArkaPlanAcik">#F3F4F6</Color>
+    <Color x:Key="KartAcik">#FFFFFF</Color>
+    <Color x:Key="MetinAcik">#111827</Color>
+    <Color x:Key="IkincilMetinAcik">#6B7280</Color>
+    <Color x:Key="KenarAcik">#E5E7EB</Color>
+
+    <!-- Karanlık tema -->
+    <Color x:Key="ArkaPlanKoyu">#0B0F19</Color>
+    <Color x:Key="KartKoyu">#161B2A</Color>
+    <Color x:Key="MetinKoyu">#F9FAFB</Color>
+    <Color x:Key="IkincilMetinKoyu">#9CA3AF</Color>
+    <Color x:Key="KenarKoyu">#273046</Color>
+
+    <!-- Ortak renkler -->
+    <Color x:Key="Birincil">#2563EB</Color>
+    <Color x:Key="Kar">#16A34A</Color>
+    <Color x:Key="Zarar">#EF4444</Color>
+
+</ResourceDictionary>

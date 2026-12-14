@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:AltinGumusTakip.Views"
+       x:Class="AltinGumusTakip.AppShell"
+       Shell.FlyoutBehavior="Disabled"
+       Shell.BackgroundColor="{AppThemeBinding Light={StaticResource KartAcik}, Dark={StaticResource KartKoyu}}"
+       Shell.TitleColor="{AppThemeBinding Light={StaticResource MetinAcik}, Dark={StaticResource MetinKoyu}}"
+       Shell.ForegroundColor="{AppThemeBinding Light={StaticResource MetinAcik}, Dark={StaticResource MetinKoyu}}"
+       Title="Altın Gümüş Takip">
+
+    <ShellContent Title="Portföyüm"
+                  ContentTemplate="{DataTemplate views:AnaSayfa}"
+                  Route="AnaSayfa" />
+</Shell>

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AltinGumusTakip.ViewModels"
+             x:Class="AltinGumusTakip.Views.AlimGecmisiSayfasi"
+             Title="{Binding Baslik}">
+
+    <Grid RowDefinitions="Auto,*,Auto" RowSpacing="12" Padding="16">
+
+        <!-- Varlık özeti -->
+        <Border Grid.Row="0" Style="{StaticResource Kart}">
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto"
+                  ColumnSpacing="12" RowSpacing="2">
+                <Label Grid.Row="0" Grid.Column="0" Text="Toplam Gram" Style="{StaticResource IkincilEtiket}" />
+                <Label Grid.Row="0" Grid.Column="1" Text="Ortalama Gram Maliyeti" Style="{StaticResource IkincilEtiket}" />
+                <Label Grid.Row="1" Grid.Column="0" Text="{Binding ToplamGramMetni}" FontAttributes="Bold" />
+                <Label Grid.Row="1" Grid.Column="1" Text="{Binding OrtalamaMaliyetMetni}" FontAttributes="Bold" />
+
+                <Label Grid.Row="2" Grid.Column="0" Text="Toplam Maliyet" Style="{StaticResource IkincilEtiket}" Margin="0,8,0,0" />
+                <Label Grid.Row="2" Grid.Column="1" Text="Güncel Değer" Style="{StaticResource IkincilEtiket}" Margin="0,8,0,0" />
+                <Label Grid.Row="3" Grid.Column="0" Text="{Binding ToplamMaliyetMetni}" FontAttributes="Bold" />
+                <Label Grid.Row="3" Grid.Column="1" Text="{Binding GuncelDegerMetni}" FontAttributes="Bold" />
+
+                <Label Grid.Row="4" Grid.Column="0" Text="Kâr / Zarar (₺)" Style="{StaticResource IkincilEtiket}" Margin="0,8,0,0" />
+                <Label Grid.Row="4" Grid.Column="1" Text="Kâr / Zarar (%)" Style="{StaticResource IkincilEtiket}" Margin="0,8,0,0" />
+                <Label Grid.Row="5" Grid.Column="0" Text="{Binding KarZararMetni}"
+                       TextColor="{Binding KarZararRengi}" FontAttributes="Bold" />
+                <Label Grid.Row="5" Grid.Column="1" Text="{Binding KarZararYuzdeMetni}"
+                       TextColor="{Binding KarZararRengi}" FontAttributes="Bold" />
+            </Grid>
+        </Border>
+
+        <!-- Alım listesi -->
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Alimlar}" SelectionMode="None">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.EmptyView>
+                <Label Text="Bu varlık için henüz alım eklenmedi."
+                       Style="{StaticResource IkincilEtiket}"
+                       HorizontalTextAlignment="Center" Margin="0,40,0,0" />
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Style="{StaticResource Kart}">
+                        <VerticalStackLayout Spacing="8">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                    <Label Text="{Binding TarihMetni}" FontAttributes="Bold" />
+                                    <Label Text="{Binding DetayMetni}" Style="{StaticResource IkincilEtiket}" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="1" Text="{Binding TutarMetni}"
+                                       FontAttributes="Bold" FontSize="16" VerticalOptions="Center" />
+                            </Grid>
+
+                            <Label Text="{Binding Aciklama}" IsVisible="{Binding AciklamaVar}"
+                                   Style="{StaticResource IkincilEtiket}" />
+
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                                <Button Grid.Column="0" Text="Düzenle" Style="{StaticResource IkincilButon}"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:AlimGecmisiViewModel}}, Path=DuzenleCommand}"
+                                        CommandParameter="{Binding .}" />
+                                <Button Grid.Column="1" Text="Sil" Style="{StaticResource TehlikeButonu}"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:AlimGecmisiViewModel}}, Path=SilCommand}"
+                                        CommandParameter="{Binding .}" />
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Grid.Row="2" Text="＋ Yeni Alım Ekle" Command="{Binding YeniAlimEkleCommand}" />
+    </Grid>
+</ContentPage>

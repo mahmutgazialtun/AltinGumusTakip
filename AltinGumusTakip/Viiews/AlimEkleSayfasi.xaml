@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AltinGumusTakip.Views.AlimEkleSayfasi"
+             Title="{Binding Baslik}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="14">
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Varlık" Style="{StaticResource IkincilEtiket}" />
+                <Picker ItemsSource="{Binding Varliklar}"
+                        ItemDisplayBinding="{Binding Ad}"
+                        SelectedItem="{Binding SeciliVarlik}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Alış Gram Fiyatı (₺/gr)" Style="{StaticResource IkincilEtiket}" />
+                <Entry Placeholder="örn. 3250,50" Keyboard="Numeric" Text="{Binding FiyatMetni}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Alınan Miktar (gr)" Style="{StaticResource IkincilEtiket}" />
+                <Entry Placeholder="örn. 1,25" Keyboard="Numeric" Text="{Binding MiktarMetni}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="İşlem Tarihi" Style="{StaticResource IkincilEtiket}" />
+                <DatePicker Date="{Binding IslemTarihi}" MaximumDate="{Binding BugunTarihi}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Not (opsiyonel)" Style="{StaticResource IkincilEtiket}" />
+                <Editor Placeholder="Kısa açıklama" MaxLength="200" HeightRequest="80"
+                        Text="{Binding AciklamaMetni}" />
+            </VerticalStackLayout>
+
+            <Border Style="{StaticResource Kart}">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="İşlem Tutarı (toplam maliyet)" VerticalOptions="Center"
+                           Style="{StaticResource IkincilEtiket}" />
+                    <Label Grid.Column="1" Text="{Binding ToplamOnizlemeMetni}"
+                           FontSize="18" FontAttributes="Bold" />
+                </Grid>
+            </Border>
+
+            <Button Text="Kaydet" Command="{Binding KaydetCommand}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

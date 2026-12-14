@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AltinGumusTakip.Views.AnaSayfa"
+             Title="Portföyüm">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="16" Spacing="14">
+
+                <!-- Genel Portföy Kartı -->
+                <Border Style="{StaticResource Kart}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="GENEL PORTFÖY" Style="{StaticResource IkincilEtiket}" FontAttributes="Bold" />
+                        <Label Text="{Binding GuncelDegerMetni}" FontSize="30" FontAttributes="Bold" />
+                        <Label Text="Güncel değer" Style="{StaticResource IkincilEtiket}" />
+
+                        <BoxView Style="{StaticResource Ayirici}" />
+
+                        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="2">
+                            <Label Grid.Row="0" Grid.Column="0" Text="Toplam yatırılan" Style="{StaticResource IkincilEtiket}" />
+                            <Label Grid.Row="0" Grid.Column="1" Text="Net kâr / zarar" Style="{StaticResource IkincilEtiket}" />
+
+                            <Label Grid.Row="1" Grid.Column="0" Text="{Binding ToplamMaliyetMetni}"
+                                   FontSize="16" FontAttributes="Bold" />
+                            <VerticalStackLayout Grid.Row="1" Grid.Column="1">
+                                <Label Text="{Binding NetKarZararMetni}" TextColor="{Binding NetRenk}"
+                                       FontSize="16" FontAttributes="Bold" />
+                                <Label Text="{Binding NetYuzdeMetni}" TextColor="{Binding NetRenk}" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Varlık Kartları (Gram Altın, Gram Gümüş) -->
+                <VerticalStackLayout Spacing="14" BindableLayout.ItemsSource="{Binding Kartlar}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource Kart}">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding DetayAcCommand}" />
+                                </Border.GestureRecognizers>
+
+                                <VerticalStackLayout Spacing="12">
+
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <HorizontalStackLayout Spacing="8">
+                                            <Label Text="{Binding Tanim.Simge}" FontSize="22" VerticalOptions="Center" />
+                                            <Label Text="{Binding Tanim.Ad}" Style="{StaticResource BaslikEtiket}" VerticalOptions="Center" />
+                                        </HorizontalStackLayout>
+                                        <Label Grid.Column="1" Text="Alım geçmişi ›" Style="{StaticResource IkincilEtiket}"
+                                               VerticalOptions="Center" />
+                                    </Grid>
+
+                                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto"
+                                          ColumnSpacing="12" RowSpacing="2">
+                                        <Label Grid.Row="0" Grid.Column="0" Text="Toplam Gram" Style="{StaticResource IkincilEtiket}" />
+                                        <Label Grid.Row="0" Grid.Column="1" Text="Ortalama Gram Maliyeti" Style="{StaticResource IkincilEtiket}" />
+                                        <Label Grid.Row="1" Grid.Column="0" Text="{Binding ToplamGramMetni}" FontAttributes="Bold" />
+                                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding OrtalamaMaliyetMetni}" FontAttributes="Bold" />
+
+                                        <Label Grid.Row="2" Grid.Column="0" Text="Toplam Maliyet" Style="{StaticResource IkincilEtiket}" Margin="0,8,0,0" />
+                                        <Label Grid.Row="2" Grid.Column="1" Text="Güncel Değer" Style="{StaticResource IkincilEtiket}" Margin="0,8,0,0" />
+                                        <Label Grid.Row="3" Grid.Column="0" Text="{Binding ToplamMaliyetMetni}" FontAttributes="Bold" />
+                                        <Label Grid.Row="3" Grid.Column="1" Text="{Binding GuncelDegerMetni}" FontAttributes="Bold" />
+                                    </Grid>
+
+                                    <VerticalStackLayout Spacing="4">
+                                        <Label Text="Güncel gram fiyatı (₺/gr)" Style="{StaticResource IkincilEtiket}" />
+                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                            <Entry Grid.Column="0" Placeholder="örn. 3250,50"
+                                                   Text="{Binding GuncelFiyatMetni}"
+                                                   Keyboard="Numeric" ReturnType="Done"
+                                                   ReturnCommand="{Binding FiyatiGuncelleCommand}" />
+                                            <Button Grid.Column="1" Text="Güncelle"
+                                                    Command="{Binding FiyatiGuncelleCommand}"
+                                                    Style="{StaticResource IkincilButon}" />
+                                        </Grid>
+                                        <Label Text="Güncel fiyat girilmedi; kâr/zarar için fiyat girin."
+                                               IsVisible="{Binding FiyatUyariGorunur}"
+                                               TextColor="#F59E0B" FontSize="12" />
+                                    </VerticalStackLayout>
+
+                                    <BoxView Style="{StaticResource Ayirici}" />
+
+                                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12" RowDefinitions="Auto,Auto" RowSpacing="2">
+                                        <Label Grid.Row="0" Grid.Column="0" Text="Kâr / Zarar (₺)" Style="{StaticResource IkincilEtiket}" />
+                                        <Label Grid.Row="0" Grid.Column="1" Text="Kâr / Zarar (%)" Style="{StaticResource IkincilEtiket}" />
+                                        <Label Grid.Row="1" Grid.Column="0" Text="{Binding KarZararMetni}"
+                                               TextColor="{Binding KarZararRengi}" FontSize="17" FontAttributes="Bold" />
+                                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding KarZararYuzdeMetni}"
+                                               TextColor="{Binding KarZararRengi}" FontSize="17" FontAttributes="Bold" />
+                                    </Grid>
+
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Button Grid.Row="1" Text="＋ Yeni Alım Ekle" Margin="16,8,16,16"
+                Command="{Binding YeniAlimEkleCommand}" />
+    </Grid>
+</ContentPage>
